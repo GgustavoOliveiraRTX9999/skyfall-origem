@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15281f">
+<title>Skyfall — Origem · Vale dos Slimes</title>
+<link rel="preload" href="amanhecer.png" as="image">
+<style>
+:root { color-scheme: light; --ink: #273729; --muted: #54614f; --paper: #fcf6e7; --line: #ded6bb; --green: #284a37; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100svh; padding: clamp(0px, 3vw, 24px); background: radial-gradient(ellipse at top, #43513a, #1b2820 75%); color: var(--ink); font: 1rem/1.45 system-ui, sans-serif; }
+main { max-width: 480px; margin: 0 auto; background: var(--paper); border-radius: 24px; overflow: hidden; box-shadow: 0 18px 60px #0005; }
+header { padding: 17px 22px; background: #20382b; color: #fff0cd; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: Georgia, serif; font-weight: 600; line-height: 1.08; }
+h1 { font-size: clamp(1.4rem, 6vw, 1.95rem); }
+h2 { font-size: clamp(1.65rem, 7vw, 2.18rem); }
+header small { flex-shrink: 0; color: #e1d4a8; }
+.stage { position: relative; aspect-ratio: 1.7; isolation: isolate; overflow: hidden; background: #829154 url("clareira.png") center center / cover no-repeat; }
+.stage::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #14261865, transparent 40%); }
+.stage[data-location="trilha"] { background-position: 58% center; background-size: 122% auto; }
+.location { position: absolute; top: 14px; left: 16px; padding: 4px 10px; border-radius: 20px; background: #283d30; color: #fff2d1; font-size: .78rem; font-weight: 700; }
+.cast { position: absolute; inset: 0; }
+.slime { --light: #cff791; --base: #76bd51; --shade: #3d783d; position: absolute; width: var(--size, 68px); aspect-ratio: 1.34; border-radius: 56% 52% 37% 40% / 68% 67% 38% 40%; background: radial-gradient(ellipse at 28% 22%, #fff9 0 9%, transparent 12%), radial-gradient(ellipse at 42% 18%, var(--light), var(--base) 66%, var(--shade)); border: 2px solid var(--shade); box-shadow: inset 0 -5px #141b2827, 0 8px 7px -4px #1d321eb0; transform-origin: 50% 100%; }
+.slime::before { content: ""; position: absolute; left: 27%; top: 44%; width: 12%; height: 18%; border-radius: 50%; background: #203331; box-shadow: calc(var(--size, 68px) * .31) 0 #203331; }
+.slime::after { content: ""; position: absolute; left: 43%; top: 58%; width: 14%; height: 12%; border-bottom: 2px solid #203331; border-radius: 50%; }
+.hero { --size: clamp(66px, 21vw, 98px); left: 22%; bottom: 18%; }
+[data-scene="despertar"] .hero { left: calc(50% - var(--size) / 2); bottom: 14%; }
+.rival { --size: clamp(58px, 17vw, 80px); --light: #e9d7ff; --base: #aa84dc; --shade: #58477d; left: 64%; bottom: 24%; }
+.friend { --size: 38px; --light: #fff8b0; --base: #e4b752; --shade: #9d6d30; left: 77%; bottom: 43%; }
+.friend.alt { --size: 31px; --light: #dbf5ff; --base: #81c8e7; --shade: #39738b; left: 48%; bottom: 41%; }
+.fallen { transform: scaleY(.28); opacity: .65; }
+.slime.hop, .party.hit { animation: hop .23s ease-out; }
+@keyframes hop { 50% { translate: 0 -9px; } }
+.party { display: flex; align-items: end; gap: 5px; position: absolute; left: 50%; bottom: 22%; filter: drop-shadow(0 5px 2px #1d321e88); }
+.explorer { --cloak: #a1533f; width: clamp(25px, 9vw, 42px); height: clamp(43px, 13vw, 66px); position: relative; background: linear-gradient(105deg, #fff2, #0003), var(--cloak); border-radius: 40% 40% 15% 15%; border: 2px solid #33352b; }
+.explorer:nth-child(2) { --cloak: #4c6956; margin-bottom: 8px; height: clamp(48px, 14vw, 72px); }
+.explorer:nth-child(3) { --cloak: #67547e; }
+.explorer::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; left: 15%; top: -23%; background: #e0b181; border: 4px solid var(--cloak); border-radius: 50%; }
+.explorer::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 26%; height: 5px; background: #473a2b; border-radius: 3px; }
+.panel { padding: 20px 22px 24px; }
+.story { display: grid; gap: 10px; margin-bottom: 17px; }
+.story p { color: var(--muted); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; border-block: 1px solid var(--line); padding: 12px 0; margin-bottom: 16px; }
+.stat-label { display: flex; justify-content: space-between; gap: 6px; font-size: .79rem; font-weight: 700; }
+progress { display: block; width: 100%; height: 8px; margin-top: 6px; border: 0; border-radius: 10px; overflow: hidden; background: #e5dec8; --fill: #45805a; }
+progress::-webkit-progress-bar { background: #e5dec8; }
+progress::-webkit-progress-value { background: var(--fill); }
+progress::-moz-progress-bar { background: var(--fill); }
+#xp-bar { --fill: #ad712a; }
+#enemy-bar { --fill: #986087; }
+#enemy-stats { margin-bottom: 12px; }
+#battle-status { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; color: var(--muted); font-size: .8rem; }
+#message { padding: 10px 12px; margin: 0 0 12px; border-radius: 10px; background: #eee8d3; }
+#message:empty { display: none; }
+.controls { display: grid; gap: 8px; }
+.dice-controls { display: grid; grid-template-columns: 48px 1fr; gap: 9px; }
+#die { display: grid; place-items: center; border: 1px solid #bfab80; border-radius: 12px; background: #f5e6bf; font-size: 1.35rem; font-weight: 800; }
+button { min-height: 48px; width: 100%; padding: 9px 12px; border: 1px solid var(--green); border-radius: 11px; background: var(--green); color: #fff8df; font: inherit; font-weight: 750; cursor: pointer; }
+button.secondary { background: transparent; border-color: #a0ac8a; color: var(--green); }
+button:focus-visible, summary:focus-visible { outline: 3px solid #8e5722; outline-offset: 3px; }
+button:hover { filter: brightness(1.12); }
+details { margin-top: 10px; font-size: .87rem; color: var(--muted); }
+summary { color: var(--green); cursor: pointer; min-height: 44px; align-content: center; font-weight: 700; }
+ol { padding-left: 24px; margin: 5px 0 0; }
+li + li { margin-top: 5px; }
+@media (max-width: 340px) { .panel, header { padding-inline: 15px; } }
+@media (prefers-reduced-motion: reduce) { .slime.hop, .party.hit { animation: none; } }
+</style>
+<link rel="stylesheet" href="origem.css">
+<script src="jogo.js" defer></script>
+<script src="origem.js" defer></script>
+</head>
+<body>
+<main>
+  <section id="cover" aria-labelledby="game-title">
+    <img class="sky" src="amanhecer.png" alt="">
+    <canvas id="birds" aria-hidden="true"></canvas>
+    <h1 class="wordmark" id="game-title">
+      <span class="sunburst" aria-hidden="true"></span>
+      Skyfall
+      <span class="subtitle">Origem</span>
+    </h1>
+    <div class="cover-actions">
+      <p class="episode-label">Episódio 0</p>
+      <h2>Tem alguém aí?</h2>
+      <button type="button" id="begin">Começar episódio <span class="arrow" aria-hidden="true"></span></button>
+      <button type="button" class="text-button" id="duels">Ir para os duelos</button>
+    </div>
+  </section>
+
+  <section id="reader" hidden aria-label="Episódio 0 · Tem alguém aí?">
+    <header class="story-nav">
+      <button class="home" type="button"><span class="arrow left" aria-hidden="true"></span> Início</button>
+      <span class="episode-label">Episódio 0</span>
+      <span id="page"></span>
+    </header>
+    <div id="frame" role="img"><div id="shot"></div></div>
+    <div class="reading">
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="speaker"></h2>
+        <p id="line"></p>
+      </div>
+      <div class="story-actions">
+        <button type="button" id="previous" class="secondary" aria-label="Voltar à fala anterior">
+          <span class="arrow left" aria-hidden="true"></span>
+        </button>
+        <div class="answers">
+          <button type="button" id="advance"></button>
+          <button type="button" id="reply" class="secondary" hidden></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" hidden aria-label="Episódio 1 · Vale dos Slimes">
+  <header class="story-nav">
+    <button class="home" type="button"><span class="arrow left" aria-hidden="true"></span> Início</button>
+    <span class="episode-label">Episódio 1</span>
+    <span></span>
+  </header>
+  <div class="stage" id="stage" data-scene="despertar">
+    <span class="location" id="location">Vale das Montanhas</span>
+    <div class="cast" aria-hidden="true">
+      <div class="slime hero" id="hero"></div>
+      <div class="slime friend" id="friend" hidden></div>
+      <div class="slime friend alt" id="friend-alt" hidden></div>
+      <div class="slime rival" id="rival" hidden></div>
+      <div class="party" id="party" hidden><i class="explorer"></i><i class="explorer"></i><i class="explorer"></i></div>
+    </div>
+  </div>
+  <div class="panel">
+    <section class="story" aria-labelledby="scene-title">
+      <h2 id="scene-title" tabindex="-1">O despertar</h2>
+      <p id="scene-text"></p>
+    </section>
+    <div class="stats">
+      <div><div class="stat-label"><span>Seu slime</span><span id="player-hp"></span></div>
+        <progress id="player-bar" aria-label="Vida do seu slime"></progress></div>
+      <div><div class="stat-label"><span id="level"></span><span id="xp"></span></div>
+        <progress id="xp-bar" aria-label="Experiência até o próximo nível"></progress></div>
+    </div>
+    <section id="enemy-stats" aria-label="Estado do duelo" hidden>
+      <div class="stat-label"><span id="enemy-name"></span><span id="enemy-hp"></span></div>
+      <progress id="enemy-bar" aria-labelledby="enemy-name"></progress>
+      <div id="battle-status"><span id="turn"></span><span id="battle-points"></span></div>
+    </section>
+    <p id="message" role="status"></p>
+    <div class="controls">
+      <div class="dice-controls" id="dice-controls" hidden>
+        <span id="die" aria-hidden="true">–</span>
+        <button id="roll" type="button">Rolar d6</button>
+      </div>
+      <button id="next" type="button"></button>
+      <button id="alternate" class="secondary" type="button" hidden></button>
+    </div>
+    <details>
+      <summary>O que cada face do dado faz</summary>
+      <ol id="dice-faces"></ol>
+    </details>
+  </div>
+  </section>
+</main>
+</body>
+</html>
